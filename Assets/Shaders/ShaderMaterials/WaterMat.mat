@@ -115,6 +115,7 @@ Material:
     - _ColorNoiseStrength: 0.718
     - _Contrast: 1.05
     - _EnableExternalAlpha: 0
+    - _Float: 0
     - _Opacity: 0.433
     - _PixelSize: 178
     - _Power: 2
@@ -167,6 +168,7 @@ Material:
     - _ReflectionTint: {r: 0.7, g: 0.9, b: 1, a: 1}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
     - _ShallowColor: {r: 0.049999982, g: 0.75, b: 1, a: 1}
+    - _Shorewave_Color: {r: 1, g: 1, b: 1, a: 0}
     - _SparkleColor: {r: 0.8, g: 1, b: 1, a: 1}
     - _Test: {r: 0, g: 0, b: 0, a: 0}
     - _UVOffset: {r: 0, g: 0, b: 0, a: 0}

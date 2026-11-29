@@ -1946,8 +1946,8 @@
     "m_ObjectId": "0db054b4a1cb4af38a84e5568dc2dab5",
     "m_Title": "Screen spaced UV with aspect ratio correction",
     "m_Position": {
-        "x": -5398.0,
-        "y": 74.0
+        "x": -5398.00048828125,
+        "y": 74.00000762939453
     }
 }
 
@@ -5317,7 +5317,7 @@
     "m_Title": "Water Transparency",
     "m_Position": {
         "x": -308.0,
-        "y": 849.0001220703125
+        "y": 849.0
     }
 }
 
@@ -7007,8 +7007,8 @@
     "m_ObjectId": "a1bb4f69a01444ed879b4a8fb772fad1",
     "m_Title": "UV Distortion & Reflection Sampling",
     "m_Position": {
-        "x": -1972.0001220703125,
-        "y": 489.00006103515627
+        "x": -1972.0,
+        "y": 488.9999694824219
     }
 }
 
@@ -7478,7 +7478,7 @@
     "m_Title": "WaterReflection Ripples Offset",
     "m_Position": {
         "x": -5009.0,
-        "y": 1164.0001220703125
+        "y": 1164.0
     }
 }
 
@@ -7930,7 +7930,7 @@
     "m_Title": "Water Texture",
     "m_Position": {
         "x": -2770.0,
-        "y": -407.0
+        "y": -407.00006103515627
     }
 }
 
@@ -8668,7 +8668,7 @@
     "m_Title": "Quantize (Pixelate) Screen UV",
     "m_Position": {
         "x": -3963.000244140625,
-        "y": 53.99998474121094
+        "y": 54.000003814697269
     }
 }
 
@@ -8993,8 +8993,8 @@
     "m_ObjectId": "dd63b5b60a39438faa3192c298846a15",
     "m_Title": "Ripple Offset",
     "m_Position": {
-        "x": -3273.000244140625,
-        "y": 624.0000610351563
+        "x": -3273.0,
+        "y": 623.9999389648438
     }
 }
 
