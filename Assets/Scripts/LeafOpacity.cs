@@ -5,9 +5,6 @@ public class LeafOpacity : MonoBehaviour
     [SerializeField] SpriteRenderer spriteRenderer;
     public float opacity = 0.5f;
 
-
-
-
     public bool debug;
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -17,7 +14,7 @@ public class LeafOpacity : MonoBehaviour
             SetOpacity(opacity);
             if (debug)
             {
-                print("Player Entered");
+                print("LeafOpacity: Player Entered");
             }
            
         }
@@ -30,7 +27,7 @@ public class LeafOpacity : MonoBehaviour
             SetOpacity(1f);
             if (debug)
             {
-                print("Player Exited");
+                print("LeafOpacity: Player Exited");
             }
             
         }

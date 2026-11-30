@@ -1946,8 +1946,8 @@
     "m_ObjectId": "0db054b4a1cb4af38a84e5568dc2dab5",
     "m_Title": "Screen spaced UV with aspect ratio correction",
     "m_Position": {
-        "x": -5398.00048828125,
-        "y": 74.00000762939453
+        "x": -5398.39990234375,
+        "y": 72.0
     }
 }
 
@@ -5316,8 +5316,8 @@
     "m_ObjectId": "74372cf86f0a4cc29a40627b099bb264",
     "m_Title": "Water Transparency",
     "m_Position": {
-        "x": -308.0,
-        "y": 849.0
+        "x": -307.999755859375,
+        "y": 847.2000122070313
     }
 }
 
@@ -6906,8 +6906,8 @@
     "m_ObjectId": "9e12b5acff524260857e87360422e008",
     "m_Title": "Quantize (Pixelate) Object UV ",
     "m_Position": {
-        "x": -4131.0,
-        "y": -615.0
+        "x": -4131.19921875,
+        "y": -616.800048828125
     }
 }
 
@@ -7007,8 +7007,8 @@
     "m_ObjectId": "a1bb4f69a01444ed879b4a8fb772fad1",
     "m_Title": "UV Distortion & Reflection Sampling",
     "m_Position": {
-        "x": -1972.0,
-        "y": 488.9999694824219
+        "x": -1971.9998779296875,
+        "y": 487.20001220703127
     }
 }
 
@@ -7477,8 +7477,8 @@
     "m_ObjectId": "b09b79613f5e485ebe81c82aedd31e77",
     "m_Title": "WaterReflection Ripples Offset",
     "m_Position": {
-        "x": -5009.0,
-        "y": 1164.0
+        "x": -5009.60009765625,
+        "y": 1162.4000244140625
     }
 }
 
@@ -7929,8 +7929,8 @@
     "m_ObjectId": "c07bf87c9a814ea7ad6e4810a2fa2329",
     "m_Title": "Water Texture",
     "m_Position": {
-        "x": -2770.0,
-        "y": -407.00006103515627
+        "x": -2770.400146484375,
+        "y": -408.79998779296877
     }
 }
 
@@ -8667,8 +8667,8 @@
     "m_ObjectId": "d3b2baeb4f034695ad8bf15b588100a5",
     "m_Title": "Quantize (Pixelate) Screen UV",
     "m_Position": {
-        "x": -3963.000244140625,
-        "y": 54.000003814697269
+        "x": -3963.199951171875,
+        "y": 52.0
     }
 }
 
@@ -8993,8 +8993,8 @@
     "m_ObjectId": "dd63b5b60a39438faa3192c298846a15",
     "m_Title": "Ripple Offset",
     "m_Position": {
-        "x": -3273.0,
-        "y": 623.9999389648438
+        "x": -3273.60009765625,
+        "y": 622.4000244140625
     }
 }
 
