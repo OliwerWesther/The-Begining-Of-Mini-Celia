@@ -15,7 +15,6 @@ public class InventoryUI : MonoBehaviour
 
     private void Start()
     {
-        // Tell the persistent Inventory component that this is the active UI for this scene
         if (Inventory.Instance != null)
         {
             Inventory.Instance.RegisterUI(this);
@@ -25,13 +24,13 @@ public class InventoryUI : MonoBehaviour
     public void AddUIItem(string inventoryId, Item item)
     {
         var itemUI = Instantiate(uiItemPrefab).GetComponent<ItemUI>();
-        
+
         // Pass false to maintain proper local UI scale and position inside layout groups
         itemUI.transform.SetParent(uiInventoryParent, false);
 
         inventoryUI.Add(inventoryId, itemUI.gameObject);
 
-        // Wire drop action directly to persistent Inventory instance
+        // Wire drop action directly to Inventory instance
         itemUI.Initialize(inventoryId, item, Inventory.Instance.DropItem);
     }
 

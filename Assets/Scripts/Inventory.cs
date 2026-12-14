@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -38,30 +39,23 @@ public class Inventory : MonoBehaviour
 
     private void Awake()
     {
-        if (Instance != null && Instance != this)
-        {
-            gameObject.SetActive(false);
-            Destroy(gameObject);
-            return;
-        }
-
         Instance = this;
-        DontDestroyOnLoad(gameObject);
     }
 
     private void Update()
     {
-        if (Input.GetKeyUp(inventoryButton) && onOff == 1) 
+        if (Input.GetKeyUp(inventoryButton) && onOff == 1)
         {
             inventoryCanvas.SetActive(true);
             onOff *= -1;
-            print("Inventroy: Open");
+            print("Inventory: Open");
         }
         else if (Input.GetKeyUp(inventoryButton) && onOff == -1)
         {
             inventoryCanvas.SetActive(false);
+            InventoryTooltip.Instance?.Hide(); // Hides tooltip when closing inventory
             onOff *= -1;
-            print("Inventroy: Close");
+            print("Inventory: Close");
         }
     }
 
@@ -73,38 +67,10 @@ public class Inventory : MonoBehaviour
             ui.AddUIItem(kvp.Key, kvp.Value);
         }
     }
+
     public void OnTriggerEnter2D(Collider2D other)
     {
-       PickUp(other.gameObject);
-       /* if (canPickup)
-        {
-            if (!other.CompareTag("DroppedItem")) return;
-
-            var droppedItem = other.GetComponent<DroppedItem>();
-            if (droppedItem == null) return;
-
-            // ANTI-DUPE: Ignore if already picked up OR still on drop delay cooldown
-            if (droppedItem.pickedUp || !droppedItem.CanBePickedUp) return;
-
-            // Instantly mark as picked up before processing
-            droppedItem.pickedUp = true;
-
-            if (AddItem(droppedItem.item))
-            {
-                other.enabled = false; // Disable collider instantly
-                Destroy(other.gameObject);
-
-                if (audioSource != null && pickUpItemAudio != null)
-                {
-                    audioSource.PlayOneShot(pickUpItemAudio);
-                }
-            }
-            else
-            {
-                // Revert flag if inventory was full
-                droppedItem.pickedUp = false;
-            }
-        }*/
+        PickUp(other.gameObject);
     }
 
     public void PickUp(GameObject other)
@@ -155,14 +121,14 @@ public class Inventory : MonoBehaviour
     {
         if (!inventory.TryGetValue(inventoryId, out var item)) return;
 
-        inventory.Remove(inventoryId); //Remove the said id from the inventory.
-        if (ui != null) ui.RemoveUIItem(inventoryId); //Remove the said Scripible object.
+        inventory.Remove(inventoryId);
+        if (ui != null) ui.RemoveUIItem(inventoryId);
 
         // Calculate spawn position and explicitly snap Z to 0
         Vector3 spawnPos = transform.position + dropLocation;
         spawnPos.z = 0f;
 
-        var droppedItemObj = Instantiate(droppedItemPrefab, spawnPos, Quaternion.identity); //Spawn back the object you collected.
+        var droppedItemObj = Instantiate(droppedItemPrefab, spawnPos, Quaternion.identity);
         var droppedItem = droppedItemObj.GetComponent<DroppedItem>();
 
         if (droppedItem != null)
@@ -174,5 +140,46 @@ public class Inventory : MonoBehaviour
         {
             audioSource.PlayOneShot(dropItemAudio);
         }
+    }
+
+    public int GetItemCount(Item targetItem)
+    {
+        if (targetItem == null) return 0;
+
+        int count = 0;
+        foreach (var kvp in inventory)
+        {
+            if (kvp.Value == targetItem)
+            {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    public bool ConsumeItems(Item targetItem, int amountToRemove)
+    {
+        // First check if the player actually has enough
+        if (GetItemCount(targetItem) < amountToRemove) return false;
+
+        // Collect the dictionary keys (inventoryIds) of the items to remove
+        List<string> keysToRemove = new List<string>();
+        foreach (var kvp in inventory)
+        {
+            if (kvp.Value == targetItem)
+            {
+                keysToRemove.Add(kvp.Key);
+                if (keysToRemove.Count == amountToRemove) break;
+            }
+        }
+
+        // Remove them from both the dictionary and the UI
+        foreach (string id in keysToRemove)
+        {
+            inventory.Remove(id);
+            if (ui != null) ui.RemoveUIItem(id);
+        }
+
+        return true;
     }
 }

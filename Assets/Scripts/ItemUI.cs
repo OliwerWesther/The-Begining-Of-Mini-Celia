@@ -1,26 +1,30 @@
 using System;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class ItemUI : MonoBehaviour
+public class ItemUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     [Header("References")]
     [SerializeField] private Image image;
     [SerializeField] private Button button;
 
+    private Item currentItem;
+
     public void Initialize(string inventoryId, Item item, Action<string> onDropClicked)
     {
+        currentItem = item;
+
         if (item != null && image != null)
         {
             if (item.icon != null)
             {
                 image.sprite = item.icon;
-                image.color = Color.white; // Ensures no transparency or unwanted tinting
+                image.color = Color.white;
                 image.enabled = true;
             }
             else
             {
-                // Disable image component if no icon is set on the ScriptableObject
                 image.enabled = false;
             }
         }
@@ -28,7 +32,27 @@ public class ItemUI : MonoBehaviour
         if (button != null)
         {
             button.onClick.RemoveAllListeners();
-            button.onClick.AddListener(() => onDropClicked?.Invoke(inventoryId));
+            button.onClick.AddListener(() =>
+            {
+                InventoryTooltip.Instance?.Hide();
+                onDropClicked?.Invoke(inventoryId);
+            });
+        }
+    }
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        if (currentItem != null && InventoryTooltip.Instance != null)
+        {
+            InventoryTooltip.Instance.Show(currentItem);
+        }
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        if (InventoryTooltip.Instance != null)
+        {
+            InventoryTooltip.Instance.Hide();
         }
     }
 }

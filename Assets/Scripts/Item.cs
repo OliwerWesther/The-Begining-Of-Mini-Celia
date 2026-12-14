@@ -4,8 +4,9 @@ using UnityEngine;
 public class Item : ScriptableObject
 {
     public string id;
-    public string description;
+    public string displayName; // Player-facing name (e.g., "Health Potion")
+    [TextArea(2, 5)] public string description;
     public Sprite icon;
     //public GameObject prefab;
-    [Range(1,10)]public float value;
+    [Range(1, 10)] public float value;
 }
