@@ -15,4 +15,4 @@ MonoBehaviour:
   id: Graydeed
   description: A black mushroom with a tiny bit of sweet tasting poison.
   icon: {fileID: 21300000, guid: 48fec47bb3e323d4986d8a8436ced571, type: 3}
-  prefab: {fileID: 3201520436539147585, guid: e5109cb5cfd3995468db4e76ffc56a01, type: 3}
+  value: 2

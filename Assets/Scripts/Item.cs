@@ -6,5 +6,6 @@ public class Item : ScriptableObject
     public string id;
     public string description;
     public Sprite icon;
-    public GameObject prefab;
+    //public GameObject prefab;
+    [Range(1,10)]public float value;
 }

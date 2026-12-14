@@ -15,4 +15,4 @@ MonoBehaviour:
   id: Green Raddish
   description: A green Raddish.
   icon: {fileID: -8548116818667322469, guid: 1fadd9d33cdda534da08e30b5365421c, type: 3}
-  prefab: {fileID: 3201520436539147585, guid: b5a9b612021c60b418777a49a9d78d0a, type: 3}
+  value: 2

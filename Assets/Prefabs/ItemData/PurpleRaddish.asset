@@ -15,4 +15,4 @@ MonoBehaviour:
   id: Purple Raddish
   description: A purpleRaddish.
   icon: {fileID: 5513573075109294838, guid: f769515634671d748aad1460478737cd, type: 3}
-  prefab: {fileID: 8496504028501389979, guid: 090795a45dbea4d47b5923f602053734, type: 3}
+  value: 1
