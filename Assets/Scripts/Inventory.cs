@@ -4,12 +4,17 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 [RequireComponent(typeof(Collider2D))]
-public class Inventory : MonoBehaviour
+public class Inventory : MonoBehaviour, ISavable
 {
     public static Inventory Instance { get; private set; }
 
+    public event Action OnInventoryChanged;
+
     [Header("Settings")]
     [SerializeField] private int maxSlots = 20;
+
+    [Header("Item Database (Auto-populated in Editor)")]
+    [SerializeField] private Item[] allItems;
 
     [Header("Live bools")]
     [SerializeField] public bool canPickup;
@@ -17,45 +22,53 @@ public class Inventory : MonoBehaviour
     [Header("Drop Location")]
     [SerializeField] Vector3 dropLocation = new Vector3(0, -1, 0);
 
-    [Header("References")]
-    [SerializeField] AudioSource audioSource;
-
     [Header("Prefabs")]
     [SerializeField] GameObject droppedItemPrefab;
-
-    [Header("Audio Clips")]
-    [SerializeField] AudioClip pickUpItemAudio;
-    [SerializeField] AudioClip dropItemAudio;
 
     [Header("Open Inventory")]
     public KeyCode inventoryButton = KeyCode.I;
     public GameObject inventoryCanvas;
-    public float onOff = 1;
+    public bool isOpen = false;
 
     [Header("State")]
     [SerializeField] SerializedDictionary<string, Item> inventory = new();
 
     private InventoryUI ui;
+    private readonly List<GameObject> runtimeDroppedItems = new List<GameObject>();
+
+#if UNITY_EDITOR
+    private void OnValidate()
+    {
+        string[] guids = UnityEditor.AssetDatabase.FindAssets("t:Item");
+        allItems = new Item[guids.Length];
+        for (int i = 0; i < guids.Length; i++)
+        {
+            string path = UnityEditor.AssetDatabase.GUIDToAssetPath(guids[i]);
+            allItems[i] = UnityEditor.AssetDatabase.LoadAssetAtPath<Item>(path);
+        }
+    }
+#endif
 
     private void Awake()
     {
         Instance = this;
+        if (inventoryCanvas != null)
+        {
+            inventoryCanvas.SetActive(isOpen);
+        }
     }
 
     private void Update()
     {
-        if (Input.GetKeyUp(inventoryButton) && onOff == 1)
+        if (Input.GetKeyUp(inventoryButton))
         {
-            inventoryCanvas.SetActive(true);
-            onOff *= -1;
-            print("Inventory: Open");
-        }
-        else if (Input.GetKeyUp(inventoryButton) && onOff == -1)
-        {
-            inventoryCanvas.SetActive(false);
-            InventoryTooltip.Instance?.Hide(); // Hides tooltip when closing inventory
-            onOff *= -1;
-            print("Inventory: Close");
+            isOpen = !isOpen;
+            inventoryCanvas.SetActive(isOpen);
+
+            if (!isOpen)
+            {
+                InventoryTooltip.Instance?.Hide();
+            }
         }
     }
 
@@ -66,6 +79,7 @@ public class Inventory : MonoBehaviour
         {
             ui.AddUIItem(kvp.Key, kvp.Value);
         }
+        OnInventoryChanged?.Invoke();
     }
 
     public void OnTriggerEnter2D(Collider2D other)
@@ -77,30 +91,55 @@ public class Inventory : MonoBehaviour
     {
         if (!other.CompareTag("DroppedItem")) return;
 
-        var droppedItem = other.GetComponent<DroppedItem>();
+        var droppedItem = other.GetComponent<DroppedItem>()
+                          ?? other.GetComponentInParent<DroppedItem>()
+                          ?? other.GetComponentInChildren<DroppedItem>();
         if (droppedItem == null) return;
 
-        if (canPickup || other.GetComponent<Plant>() == null)
+        var plantComponent = other.GetComponent<Plant>()
+                             ?? other.GetComponentInParent<Plant>()
+                             ?? other.GetComponentInChildren<Plant>();
+
+        if (canPickup || plantComponent == null)
         {
-            // ANTI-DUPE: Ignore if already picked up OR still on drop delay cooldown
             if (droppedItem.pickedUp || !droppedItem.CanBePickedUp) return;
 
-            // Instantly mark as picked up before processing
             droppedItem.pickedUp = true;
 
             if (AddItem(droppedItem.item))
             {
-                other.GetComponent<Collider2D>().enabled = false; // Disable collider instantly
-                Destroy(other.gameObject);
+                canPickup = false;
 
-                if (audioSource != null && pickUpItemAudio != null)
+                SoundManager.PlaySound(SoundType.ItemPickup);
+
+                var worldPlant = other.GetComponent<WorldPlant>()
+                                 ?? other.GetComponentInParent<WorldPlant>()
+                                 ?? other.GetComponentInChildren<WorldPlant>();
+
+                if (worldPlant != null)
                 {
-                    audioSource.PlayOneShot(pickUpItemAudio);
+                    if (WorldPlantManager.Instance != null)
+                    {
+                        WorldPlantManager.Instance.MarkPlantCollected(worldPlant.PlantId);
+                    }
+                    else
+                    {
+                        Debug.LogError("[Inventory] WorldPlantManager.Instance is NULL!");
+                    }
+
+                    worldPlant.gameObject.SetActive(false);
+                }
+                else
+                {
+                    runtimeDroppedItems.Remove(droppedItem.gameObject);
+
+                    var col = droppedItem.GetComponent<Collider2D>();
+                    if (col != null) col.enabled = false;
+                    Destroy(droppedItem.gameObject);
                 }
             }
             else
             {
-                // Revert flag if inventory was full
                 droppedItem.pickedUp = false;
             }
         }
@@ -114,6 +153,8 @@ public class Inventory : MonoBehaviour
         var inventoryId = Guid.NewGuid().ToString();
         inventory.Add(inventoryId, item);
         if (ui != null) ui.AddUIItem(inventoryId, item);
+
+        OnInventoryChanged?.Invoke();
         return true;
     }
 
@@ -124,22 +165,21 @@ public class Inventory : MonoBehaviour
         inventory.Remove(inventoryId);
         if (ui != null) ui.RemoveUIItem(inventoryId);
 
-        // Calculate spawn position and explicitly snap Z to 0
         Vector3 spawnPos = transform.position + dropLocation;
         spawnPos.z = 0f;
 
         var droppedItemObj = Instantiate(droppedItemPrefab, spawnPos, Quaternion.identity);
-        var droppedItem = droppedItemObj.GetComponent<DroppedItem>();
+        runtimeDroppedItems.Add(droppedItemObj);
 
+        var droppedItem = droppedItemObj.GetComponent<DroppedItem>();
         if (droppedItem != null)
         {
             droppedItem.Initialize(item);
         }
 
-        if (audioSource != null && dropItemAudio != null)
-        {
-            audioSource.PlayOneShot(dropItemAudio);
-        }
+        SoundManager.PlaySound(SoundType.ItemDrop);
+
+        OnInventoryChanged?.Invoke();
     }
 
     public int GetItemCount(Item targetItem)
@@ -159,10 +199,8 @@ public class Inventory : MonoBehaviour
 
     public bool ConsumeItems(Item targetItem, int amountToRemove)
     {
-        // First check if the player actually has enough
         if (GetItemCount(targetItem) < amountToRemove) return false;
 
-        // Collect the dictionary keys (inventoryIds) of the items to remove
         List<string> keysToRemove = new List<string>();
         foreach (var kvp in inventory)
         {
@@ -173,13 +211,91 @@ public class Inventory : MonoBehaviour
             }
         }
 
-        // Remove them from both the dictionary and the UI
         foreach (string id in keysToRemove)
         {
             inventory.Remove(id);
             if (ui != null) ui.RemoveUIItem(id);
         }
 
+        OnInventoryChanged?.Invoke();
         return true;
+    }
+
+    private string GetItemSaveKey(Item item)
+    {
+        if (item == null) return "";
+        return !string.IsNullOrWhiteSpace(item.id) ? item.id : item.name;
+    }
+
+    private void ClearRuntimeDroppedItems()
+    {
+        for (int i = runtimeDroppedItems.Count - 1; i >= 0; i--)
+        {
+            if (runtimeDroppedItems[i] != null)
+            {
+                Destroy(runtimeDroppedItems[i]);
+            }
+        }
+        runtimeDroppedItems.Clear();
+    }
+
+    // --- ISavable Implementation ---
+    [Serializable]
+    private struct InventorySaveData
+    {
+        public List<string> itemIds;
+    }
+
+    public object save()
+    {
+        List<string> ids = new List<string>();
+        foreach (var kvp in inventory)
+        {
+            if (kvp.Value != null)
+            {
+                ids.Add(GetItemSaveKey(kvp.Value));
+            }
+        }
+        return new InventorySaveData { itemIds = ids };
+    }
+
+    public void load(object data)
+    {
+        var saveData = (InventorySaveData)data;
+
+        // Destroy any loose items dropped during the session so they can't be duped on load
+        ClearRuntimeDroppedItems();
+
+        if (ui != null)
+        {
+            foreach (var key in new List<string>(inventory.Keys))
+            {
+                ui.RemoveUIItem(key);
+            }
+        }
+        inventory.Clear();
+
+        if (saveData.itemIds == null)
+        {
+            OnInventoryChanged?.Invoke();
+            return;
+        }
+
+        foreach (string savedId in saveData.itemIds)
+        {
+            if (string.IsNullOrEmpty(savedId)) continue;
+
+            Item matchedItem = Array.Find(allItems, item => item != null && GetItemSaveKey(item) == savedId);
+            if (matchedItem != null)
+            {
+                AddItem(matchedItem);
+            }
+            else
+            {
+                Debug.LogWarning($"Could not find Item matching saved ID: '{savedId}'");
+            }
+        }
+
+        OnInventoryChanged?.Invoke();
     }
 }

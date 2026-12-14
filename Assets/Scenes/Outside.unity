@@ -5597,8 +5597,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   coinholder: {fileID: 1657938552}
-  loan: 72037
   textMeshPro: {fileID: 615040337}
+  rollDuration: 0.45
+  popupPrefab: {fileID: 0}
+  popupSpawnPoint: {fileID: 0}
 --- !u!1 &161812461
 GameObject:
   m_ObjectHideFlags: 0
@@ -10207,6 +10209,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1435079118}
     m_Modifications:
+    - target: {fileID: -3065567945441720939, guid: 2d5eb3ad1717786408829094655baea2, type: 3}
+      propertyPath: plantId
+      value: 2e7bce61-490d-4c83-844e-6abbb671ab73
+      objectReference: {fileID: 0}
     - target: {fileID: 3859977955585722583, guid: 2d5eb3ad1717786408829094655baea2, type: 3}
       propertyPath: m_Name
       value: GreenRaddish 2 (2)
@@ -10810,37 +10816,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 536304018}
   m_CullTransparentMesh: 1
---- !u!1 &545919899
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 545919900}
-  m_Layer: 0
-  m_Name: SaveManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &545919900
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 545919899}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &552685409
 GameObject:
   m_ObjectHideFlags: 0
@@ -11096,6 +11071,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   descriptionPanel: {fileID: 536304018}
+  panelRect: {fileID: 536304019}
+  cursorOffset: {x: 500, y: -18}
+  screenEdgePadding: 20
   nameText: {fileID: 118606898}
   descriptionText: {fileID: 639023096}
   valueText: {fileID: 1506392511}
@@ -14394,6 +14372,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GrayDeed
       objectReference: {fileID: 0}
+    - target: {fileID: 6387297643414804872, guid: b5a9b612021c60b418777a49a9d78d0a, type: 3}
+      propertyPath: plantId
+      value: a9e2d267-eed6-48a8-9f1b-6cfa84ff1654
+      objectReference: {fileID: 0}
     - target: {fileID: 8603767697655678695, guid: b5a9b612021c60b418777a49a9d78d0a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.1340883
@@ -14459,6 +14441,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GrayDeed (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 6387297643414804872, guid: b5a9b612021c60b418777a49a9d78d0a, type: 3}
+      propertyPath: plantId
+      value: dc44b747-5e69-461c-990a-41dc97a15841
+      objectReference: {fileID: 0}
     - target: {fileID: 8603767697655678695, guid: b5a9b612021c60b418777a49a9d78d0a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 16.543293
@@ -14523,6 +14509,7 @@ GameObject:
   - component: {fileID: 817921410}
   - component: {fileID: 817921411}
   - component: {fileID: 817921412}
+  - component: {fileID: 817921413}
   m_Layer: 0
   m_Name: SaveManager
   m_TagString: Untagged
@@ -14542,11 +14529,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1995639848}
-  - {fileID: 869365770}
-  - {fileID: 1005738504}
-  m_Father: {fileID: 1448615289}
+  m_Children: []
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &817921411
 MonoBehaviour:
@@ -14657,6 +14641,19 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &817921413
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 817921409}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5b3c37c36e991e4385acffdd202486b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  defaultRespawnTime: 15
 --- !u!1 &831950744
 GameObject:
   m_ObjectHideFlags: 0
@@ -17608,7 +17605,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1199493404}
-  m_Father: {fileID: 817921410}
+  m_Father: {fileID: 1396625020}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -32627,6 +32624,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1435079118}
     m_Modifications:
+    - target: {fileID: 3513589778338624984, guid: 1cb921e45f9ebf44f90f26216c90cbec, type: 3}
+      propertyPath: plantId
+      value: 64169587-b362-4c1d-8b78-7d2d60eccc39
+      objectReference: {fileID: 0}
     - target: {fileID: 3859977955585722583, guid: 1cb921e45f9ebf44f90f26216c90cbec, type: 3}
       propertyPath: m_Name
       value: Chanterelle (2)
@@ -33308,6 +33309,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GrayDeed (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 6387297643414804872, guid: b5a9b612021c60b418777a49a9d78d0a, type: 3}
+      propertyPath: plantId
+      value: d5a910ed-2dd4-49da-bbb9-855d2820c058
+      objectReference: {fileID: 0}
     - target: {fileID: 8603767697655678695, guid: b5a9b612021c60b418777a49a9d78d0a, type: 3}
       propertyPath: m_LocalPosition.x
       value: -9.073175
@@ -33613,6 +33618,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8939036018834374639, guid: a50c571e4bc631e4c94e546c7846f0ab, type: 3}
+      propertyPath: plantId
+      value: 3262da4c-5bf9-4328-89d9-1a9206831329
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -33794,7 +33803,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1880887662}
-  m_Father: {fileID: 817921410}
+  m_Father: {fileID: 1396625020}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -38819,6 +38828,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1435079118}
     m_Modifications:
+    - target: {fileID: 3513589778338624984, guid: 1cb921e45f9ebf44f90f26216c90cbec, type: 3}
+      propertyPath: plantId
+      value: 94dd0986-a665-4ee5-bee7-dc113fdab7c1
+      objectReference: {fileID: 0}
     - target: {fileID: 3859977955585722583, guid: 1cb921e45f9ebf44f90f26216c90cbec, type: 3}
       propertyPath: m_Name
       value: Chanterelle
@@ -42136,6 +42149,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1435079118}
     m_Modifications:
+    - target: {fileID: -3065567945441720939, guid: 2d5eb3ad1717786408829094655baea2, type: 3}
+      propertyPath: plantId
+      value: 0eb48151-c54e-4ccd-bb9f-58bc04a3246d
+      objectReference: {fileID: 0}
     - target: {fileID: 3859977955585722583, guid: 2d5eb3ad1717786408829094655baea2, type: 3}
       propertyPath: m_Name
       value: GreenRaddish 2 (1)
@@ -46000,6 +46017,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1435079118}
     m_Modifications:
+    - target: {fileID: -3065567945441720939, guid: 2d5eb3ad1717786408829094655baea2, type: 3}
+      propertyPath: plantId
+      value: 6c36d15f-119c-41ce-bd34-bf5554d169f2
+      objectReference: {fileID: 0}
     - target: {fileID: 3859977955585722583, guid: 2d5eb3ad1717786408829094655baea2, type: 3}
       propertyPath: m_Name
       value: GreenRaddish 2
@@ -46088,6 +46109,40 @@ Transform:
   m_Children:
   - {fileID: 1843846352}
   m_Father: {fileID: 1750576907}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1396625019
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1396625020}
+  m_Layer: 0
+  m_Name: Empty
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1396625020
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1396625019}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1995639848}
+  - {fileID: 869365770}
+  - {fileID: 1005738504}
+  m_Father: {fileID: 1448615289}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1399888179
 GameObject:
@@ -46693,7 +46748,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1172129417}
-  - {fileID: 817921410}
+  - {fileID: 1396625020}
   m_Father: {fileID: 1929853378}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1453723846
@@ -47411,6 +47466,10 @@ PrefabInstance:
     - target: {fileID: 8603767697655678695, guid: a50c571e4bc631e4c94e546c7846f0ab, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8939036018834374639, guid: a50c571e4bc631e4c94e546c7846f0ab, type: 3}
+      propertyPath: plantId
+      value: d69a8344-a224-4951-aa5e-80ea2e7ecc3a
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -48426,6 +48485,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   coins: 0
+  loan: 72037
 --- !u!1 &1664358315
 GameObject:
   m_ObjectHideFlags: 0
@@ -54012,6 +54072,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1435079118}
     m_Modifications:
+    - target: {fileID: 3513589778338624984, guid: 1cb921e45f9ebf44f90f26216c90cbec, type: 3}
+      propertyPath: plantId
+      value: 1fd1214b-afa8-4023-a1cd-d764bb0ebd94
+      objectReference: {fileID: 0}
     - target: {fileID: 3859977955585722583, guid: 1cb921e45f9ebf44f90f26216c90cbec, type: 3}
       propertyPath: m_Name
       value: Chanterelle (1)
@@ -54077,6 +54141,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1435079118}
     m_Modifications:
+    - target: {fileID: 3513589778338624984, guid: 1cb921e45f9ebf44f90f26216c90cbec, type: 3}
+      propertyPath: plantId
+      value: abb39128-7c13-4e9e-96cb-f03a1f12af97
+      objectReference: {fileID: 0}
     - target: {fileID: 3859977955585722583, guid: 1cb921e45f9ebf44f90f26216c90cbec, type: 3}
       propertyPath: m_Name
       value: Chanterelle (3)
@@ -61673,7 +61741,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1546244031}
-  m_Father: {fileID: 817921410}
+  m_Father: {fileID: 1396625020}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -62107,6 +62175,10 @@ PrefabInstance:
     - target: {fileID: 3859977955585722583, guid: b5a9b612021c60b418777a49a9d78d0a, type: 3}
       propertyPath: m_Name
       value: GrayDeed (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6387297643414804872, guid: b5a9b612021c60b418777a49a9d78d0a, type: 3}
+      propertyPath: plantId
+      value: c31d98cd-409a-4123-9b82-b1924383ba57
       objectReference: {fileID: 0}
     - target: {fileID: 8603767697655678695, guid: b5a9b612021c60b418777a49a9d78d0a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -62585,6 +62657,70 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 821373325299960413, guid: 59fd3b4188bf6294e84c1464f3bd3dc6, type: 3}
+      propertyPath: soundList.Array.size
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 821373325299960413, guid: 59fd3b4188bf6294e84c1464f3bd3dc6, type: 3}
+      propertyPath: soundList.Array.data[4].name
+      value: ItemPickup
+      objectReference: {fileID: 0}
+    - target: {fileID: 821373325299960413, guid: 59fd3b4188bf6294e84c1464f3bd3dc6, type: 3}
+      propertyPath: soundList.Array.data[5].name
+      value: ItemDrop
+      objectReference: {fileID: 0}
+    - target: {fileID: 821373325299960413, guid: 59fd3b4188bf6294e84c1464f3bd3dc6, type: 3}
+      propertyPath: soundList.Array.data[6].name
+      value: QuestComplete
+      objectReference: {fileID: 0}
+    - target: {fileID: 821373325299960413, guid: 59fd3b4188bf6294e84c1464f3bd3dc6, type: 3}
+      propertyPath: soundList.Array.data[7].name
+      value: ButtonHover
+      objectReference: {fileID: 0}
+    - target: {fileID: 821373325299960413, guid: 59fd3b4188bf6294e84c1464f3bd3dc6, type: 3}
+      propertyPath: soundList.Array.data[8].name
+      value: ButtonClick
+      objectReference: {fileID: 0}
+    - target: {fileID: 821373325299960413, guid: 59fd3b4188bf6294e84c1464f3bd3dc6, type: 3}
+      propertyPath: soundList.Array.data[4].sounds.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 821373325299960413, guid: 59fd3b4188bf6294e84c1464f3bd3dc6, type: 3}
+      propertyPath: soundList.Array.data[5].sounds.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 821373325299960413, guid: 59fd3b4188bf6294e84c1464f3bd3dc6, type: 3}
+      propertyPath: soundList.Array.data[6].sounds.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 821373325299960413, guid: 59fd3b4188bf6294e84c1464f3bd3dc6, type: 3}
+      propertyPath: soundList.Array.data[7].sounds.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 821373325299960413, guid: 59fd3b4188bf6294e84c1464f3bd3dc6, type: 3}
+      propertyPath: soundList.Array.data[8].sounds.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 821373325299960413, guid: 59fd3b4188bf6294e84c1464f3bd3dc6, type: 3}
+      propertyPath: 'soundList.Array.data[4].sounds.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 06af17fd74785e74bbddb0b2f6a42fa8, type: 3}
+    - target: {fileID: 821373325299960413, guid: 59fd3b4188bf6294e84c1464f3bd3dc6, type: 3}
+      propertyPath: 'soundList.Array.data[5].sounds.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: b3d99df1f0d1e3749a6d9699d680d6a9, type: 3}
+    - target: {fileID: 821373325299960413, guid: 59fd3b4188bf6294e84c1464f3bd3dc6, type: 3}
+      propertyPath: 'soundList.Array.data[6].sounds.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 9634c06b10dd85a4f9ec3e5eef77c2d6, type: 3}
+    - target: {fileID: 821373325299960413, guid: 59fd3b4188bf6294e84c1464f3bd3dc6, type: 3}
+      propertyPath: 'soundList.Array.data[7].sounds.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 9634c06b10dd85a4f9ec3e5eef77c2d6, type: 3}
+    - target: {fileID: 821373325299960413, guid: 59fd3b4188bf6294e84c1464f3bd3dc6, type: 3}
+      propertyPath: 'soundList.Array.data[8].sounds.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: a55b661ce6189074b8f5a79ba1e94808, type: 3}
     - target: {fileID: 5857999045485361512, guid: 59fd3b4188bf6294e84c1464f3bd3dc6, type: 3}
       propertyPath: player
       value: 
@@ -62790,6 +62926,7 @@ SceneRoots:
   m_Roots:
   - {fileID: 8301076762263935948}
   - {fileID: 1622962602059982036}
+  - {fileID: 817921410}
   - {fileID: 3681809876464868375}
   - {fileID: 1420929272}
   - {fileID: 1029738948}
@@ -62803,6 +62940,5 @@ SceneRoots:
   - {fileID: 1336895650}
   - {fileID: 1221123831}
   - {fileID: 1750576907}
-  - {fileID: 545919900}
   - {fileID: 1929853378}
   - {fileID: 245920221}

@@ -5,69 +5,99 @@ using System.Collections.Generic;
 
 public class SaveManager : MonoBehaviour
 {
-    private ISavable[] savables; //a list of what should be saved.
-    private string savePath; //the path to save to (JSON)
+    public static SaveManager Instance { get; private set; }
+
+    private ISavable[] savables;
+    private string savePath;
 
     private void Awake()
     {
-        savables = FindObjectsOfType<MonoBehaviour>().OfType<ISavable>().ToArray(); //Find what should be saved
+        Instance = this;
+        savables = FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+            .OfType<ISavable>()
+            .ToArray();
 
-        savePath = Path.Combine(Application.persistentDataPath, "save.json"); //Find the folder to save to.
+        savePath = Path.Combine(Application.persistentDataPath, "save.json");
     }
 
-    public void SaveGame() //Save the game
+    public void SaveGame()
     {
-        List<string> jsonList = new List<string>();
-        foreach (var s in savables) //for each item that should be saved, save said thing in that specific code.
+        List<SaveEntry> entries = new List<SaveEntry>();
+        foreach (var s in savables)
         {
-            string json = JsonUtility.ToJson(new ObjectWrapper { json = JsonUtility.ToJson(s.save()) });
-            jsonList.Add(json);
+            string typeKey = GetSavableKey(s);
+            string dataJson = JsonUtility.ToJson(s.save());
+            entries.Add(new SaveEntry { key = typeKey, json = dataJson });
         }
 
-        saveWrapper wrapper = new saveWrapper { objects = jsonList }; //function
-        string finalJson = JsonUtility.ToJson(wrapper, true); //See if all of the objects that should be saved is saved.
+        SaveWrapper wrapper = new SaveWrapper { entries = entries };
+        string finalJson = JsonUtility.ToJson(wrapper, true);
         File.WriteAllText(savePath, finalJson);
+        Debug.Log($"Saved {entries.Count} systems to: {savePath}");
     }
-
 
     public void LoadGame()
     {
-        if (!File.Exists(savePath)) //See if the savePath exist, if not do a print.
+        if (!File.Exists(savePath))
         {
             Debug.LogWarning("No save file found.");
             return;
         }
 
-        string finalJson = File.ReadAllText(savePath); //Look at the JSON file to see whan is stored.
-        saveWrapper wrapper = JsonUtility.FromJson<saveWrapper>(finalJson);
+        string finalJson = File.ReadAllText(savePath);
+        SaveWrapper wrapper = JsonUtility.FromJson<SaveWrapper>(finalJson);
 
-        if (wrapper.objects.Count != savables.Length)
+        if (wrapper == null || wrapper.entries == null)
         {
-            Debug.LogWarning("mismatch between saved objects and scene objects");
+            Debug.LogWarning("Save file format outdated. Please save again to overwrite it.");
+            return;
         }
 
-        for (int i = 0; i < savables.Length; i++) //Unload each package from the JSON file.
+        foreach (var s in savables)
         {
-            string objectJson = wrapper.objects[i];
-            ObjectWrapper wrapperObj = JsonUtility.FromJson < ObjectWrapper>(objectJson);
+            string typeKey = GetSavableKey(s);
+            SaveEntry match = wrapper.entries.Find(e => e.key == typeKey);
 
-            savables[i].load(JsonUtility.FromJson(wrapperObj.json, savables[i].save().GetType())); //THIS DOES THE ACUALL UNLOADING.
+            if (match != null && !string.IsNullOrEmpty(match.json))
+            {
+                System.Type dataType = s.save().GetType();
+                s.load(JsonUtility.FromJson(match.json, dataType));
+            }
+            else
+            {
+                Debug.LogWarning($"No saved data found for {typeKey} yet.");
+            }
+        }
+
+        Debug.Log("Game Loaded!");
+    }
+
+    private string GetSavableKey(ISavable savable)
+    {
+        MonoBehaviour mb = (MonoBehaviour)savable;
+        return $"{mb.gameObject.name}_{savable.GetType().Name}";
+    }
+
+    [ContextMenu("Delete Save File")]
+    public void DeleteSave()
+    {
+        if (File.Exists(savePath))
+        {
+            File.Delete(savePath);
+            Debug.Log("Save file deleted.");
         }
     }
 
-
     [System.Serializable]
-    private class ObjectWrapper
+    private class SaveEntry
     {
+        public string key;
         public string json;
     }
 
     [System.Serializable]
-    public class saveWrapper
+    private class SaveWrapper
     {
-        public List<string> objects;
+        public List<SaveEntry> entries;
     }
 }
-
-
-//https://www.youtube.com/watch?v=wblu2BwC9wk

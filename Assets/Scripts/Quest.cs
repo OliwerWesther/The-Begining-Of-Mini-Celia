@@ -1,8 +1,10 @@
+using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class Quest : MonoBehaviour
+public class Quest : MonoBehaviour, ISavable
 {
     public float totalValue;
 
@@ -17,62 +19,71 @@ public class Quest : MonoBehaviour
     [Header("Quest Items")]
     public Item[] possibleItems;
     private Item selectedItem;
+    private Item previousItem;
 
     public TextMeshProUGUI textMeshProUGUI;
 
-    private int lastKnownCount = -1;
+    private bool questLoadedFromSave = false;
 
     private void Start()
     {
         if (completeQuestButton != null)
         {
             completeQuestButton.onClick.AddListener(TryCompleteQuest);
+            AddHoverSoundToButton(completeQuestButton);
         }
 
-        GenerateQuest();
+        if (Inventory.Instance != null)
+        {
+            Inventory.Instance.OnInventoryChanged += RefreshQuestProgress;
+        }
+
+        // Only generate a random quest if SaveManager didn't already load one
+        if (!questLoadedFromSave)
+        {
+            GenerateQuest();
+        }
     }
 
-    private void Update()
+    private void OnDestroy()
     {
-        if (Inventory.Instance == null || selectedItem == null) return;
-
-        int currentCount = Inventory.Instance.GetItemCount(selectedItem);
-
-        // Only update the UI and button state when the item count changes
-        if (currentCount != lastKnownCount)
+        if (Inventory.Instance != null)
         {
-            lastKnownCount = currentCount;
-            UpdateQuestUI(currentCount);
-
-            if (completeQuestButton != null)
-            {
-                completeQuestButton.interactable = currentCount >= amount;
-            }
+            Inventory.Instance.OnInventoryChanged -= RefreshQuestProgress;
         }
     }
 
     public void GenerateQuest()
     {
-        int randomItem = Random.Range(0, possibleItems.Length);
-        selectedItem = possibleItems[randomItem];
+        int randomIndex = UnityEngine.Random.Range(0, possibleItems.Length);
+        selectedItem = possibleItems[randomIndex];
 
-        amount = Random.Range(minAmount, maxAmount + 1);
+        if (possibleItems.Length > 1 && selectedItem == previousItem)
+        {
+            randomIndex = (randomIndex + 1) % possibleItems.Length;
+            selectedItem = possibleItems[randomIndex];
+        }
+
+        previousItem = selectedItem;
+
+        amount = UnityEngine.Random.Range(minAmount, maxAmount + 1);
         totalValue = selectedItem.value * amount;
 
-        lastKnownCount = Inventory.Instance != null ? Inventory.Instance.GetItemCount(selectedItem) : 0;
-        UpdateQuestUI(lastKnownCount);
+        RefreshQuestProgress();
+    }
+
+    private void RefreshQuestProgress()
+    {
+        if (selectedItem == null) return;
+
+        int currentCount = Inventory.Instance != null ? Inventory.Instance.GetItemCount(selectedItem) : 0;
 
         if (completeQuestButton != null)
         {
-            completeQuestButton.interactable = lastKnownCount >= amount;
+            completeQuestButton.interactable = currentCount >= amount;
         }
-    }
 
-    private void UpdateQuestUI(int currentCount)
-    {
         string itemName = string.IsNullOrWhiteSpace(selectedItem.displayName) ? selectedItem.id : selectedItem.displayName;
-
-        // Turns green (#00D118) when enough items are collected, stays red (#A80000) while in progress
         string progressColor = currentCount >= amount ? "#00D118" : "#A80000";
 
         textMeshProUGUI.text = $"Obtain <b><color=#A80000>{amount}</color></b> amount of <u><color=#8E9297>{itemName}</color></u>\n" +
@@ -88,10 +99,63 @@ public class Quest : MonoBehaviour
         {
             if (coinHolder != null)
             {
-                coinHolder.coins += totalValue;
+                coinHolder.AddCoins(totalValue);
             }
 
+            SoundManager.PlaySound(SoundType.QuestComplete);
+
             GenerateQuest();
+        }
+    }
+
+    private void AddHoverSoundToButton(Button targetButton)
+    {
+        EventTrigger trigger = targetButton.gameObject.GetComponent<EventTrigger>();
+        if (trigger == null) trigger = targetButton.gameObject.AddComponent<EventTrigger>();
+
+        EventTrigger.Entry entry = new EventTrigger.Entry { eventID = EventTriggerType.PointerEnter };
+        entry.callback.AddListener(_ =>
+        {
+            if (targetButton.interactable)
+            {
+                SoundManager.PlaySound(SoundType.ButtonHover);
+            }
+        });
+        trigger.triggers.Add(entry);
+    }
+
+    // --- ISavable Implementation ---
+    [Serializable]
+    private struct QuestSaveData
+    {
+        public string selectedItemId;
+        public int amount;
+        public float totalValue;
+    }
+
+    public object save()
+    {
+        return new QuestSaveData
+        {
+            selectedItemId = selectedItem != null ? selectedItem.id : "",
+            amount = this.amount,
+            totalValue = this.totalValue
+        };
+    }
+
+    public void load(object data)
+    {
+        var saveData = (QuestSaveData)data;
+        Item matched = Array.Find(possibleItems, item => item != null && item.id == saveData.selectedItemId);
+
+        if (matched != null)
+        {
+            selectedItem = matched;
+            previousItem = matched;
+            amount = saveData.amount;
+            totalValue = saveData.totalValue;
+            questLoadedFromSave = true;
+            RefreshQuestProgress();
         }
     }
 }

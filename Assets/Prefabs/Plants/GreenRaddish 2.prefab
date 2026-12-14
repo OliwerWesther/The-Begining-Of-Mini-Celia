@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 5765133264502513564}
   - component: {fileID: 8826897898021146091}
   - component: {fileID: 5665283532474392107}
+  - component: {fileID: -3065567945441720939}
   m_Layer: 0
   m_Name: GreenRaddish 2
   m_TagString: DroppedItem
@@ -196,6 +197,19 @@ MonoBehaviour:
   taskDone: 0
   debug: 0
   inventoryScript: {fileID: 0}
+--- !u!114 &-3065567945441720939
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3859977955585722583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec81801358e872e40b6b420d87868b8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  plantId: 
 --- !u!1 &3996578914586681798
 GameObject:
   m_ObjectHideFlags: 0

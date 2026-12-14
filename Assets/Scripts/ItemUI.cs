@@ -34,6 +34,7 @@ public class ItemUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
             button.onClick.RemoveAllListeners();
             button.onClick.AddListener(() =>
             {
+                SoundManager.PlaySound(SoundType.ButtonClick);
                 InventoryTooltip.Instance?.Hide();
                 onDropClicked?.Invoke(inventoryId);
             });
@@ -42,17 +43,15 @@ public class ItemUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        if (currentItem != null && InventoryTooltip.Instance != null)
+        if (currentItem != null)
         {
-            InventoryTooltip.Instance.Show(currentItem);
+            SoundManager.PlaySound(SoundType.ButtonHover);
+            InventoryTooltip.Instance?.Show(currentItem);
         }
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
-        if (InventoryTooltip.Instance != null)
-        {
-            InventoryTooltip.Instance.Hide();
-        }
+        InventoryTooltip.Instance?.Hide();
     }
 }
