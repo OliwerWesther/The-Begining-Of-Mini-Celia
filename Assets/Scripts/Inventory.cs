@@ -158,6 +158,45 @@ public class Inventory : MonoBehaviour, ISavable
         return true;
     }
 
+    public void OnInventorySlotClicked(string inventoryId)
+    {
+        if (CookingStation.ActiveStation != null && CookingStation.ActiveStation.IsOpen)
+        {
+            if (inventory.TryGetValue(inventoryId, out var item))
+            {
+                CookingStation.ActiveStation.TryAddIngredientFromInventory(inventoryId, item);
+            }
+            return;
+        }
+
+        DropItem(inventoryId);
+    }
+
+    public bool RemoveItemById(string inventoryId)
+    {
+        if (!inventory.Remove(inventoryId)) return false;
+        if (ui != null) ui.RemoveUIItem(inventoryId);
+        OnInventoryChanged?.Invoke();
+        return true;
+    }
+
+    public bool TryTakeOneItem(Item targetItem, out string takenInventoryId)
+    {
+        takenInventoryId = null;
+        if (targetItem == null) return false;
+
+        foreach (var kvp in inventory)
+        {
+            if (kvp.Value == targetItem)
+            {
+                takenInventoryId = kvp.Key;
+                RemoveItemById(takenInventoryId);
+                return true;
+            }
+        }
+        return false;
+    }
+
     public void DropItem(string inventoryId)
     {
         if (!inventory.TryGetValue(inventoryId, out var item)) return;
@@ -263,7 +302,6 @@ public class Inventory : MonoBehaviour, ISavable
     {
         var saveData = (InventorySaveData)data;
 
-        // Destroy any loose items dropped during the session so they can't be duped on load
         ClearRuntimeDroppedItems();
 
         if (ui != null)

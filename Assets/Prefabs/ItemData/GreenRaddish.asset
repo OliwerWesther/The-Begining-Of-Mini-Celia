@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb966aa9b6859004f9ad744e6c998f92, type: 3}
   m_Name: GreenRaddish
   m_EditorClassIdentifier: 
-  id: Green Raddish
+  id: Mushroom
+  displayName: Green Raddish
   description: A green Raddish.
   icon: {fileID: -8548116818667322469, guid: 1fadd9d33cdda534da08e30b5365421c, type: 3}
   value: 2

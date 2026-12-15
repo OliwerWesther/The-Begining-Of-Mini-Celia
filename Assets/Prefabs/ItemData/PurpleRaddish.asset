@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb966aa9b6859004f9ad744e6c998f92, type: 3}
   m_Name: PurpleRaddish
   m_EditorClassIdentifier: 
-  id: Purple Raddish
+  id: Mushroom
+  displayName: Purple Raddish
   description: A purpleRaddish.
   icon: {fileID: 5513573075109294838, guid: f769515634671d748aad1460478737cd, type: 3}
-  value: 1
+  value: 2

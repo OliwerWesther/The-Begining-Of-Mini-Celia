@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8877b36435e153948a1127f89fb1b043, type: 3}
+  m_Name: MixedSoupRecipe
+  m_EditorClassIdentifier: 
+  recipeId: af54b3f1-02ec-43ef-bf7c-05bbbebc500a
+  recipeName: MixedSoupRecipe
+  ingredients:
+  - {fileID: 11400000, guid: eddfecf731ca40f469fad52b75f7e805, type: 2}
+  - {fileID: 11400000, guid: eddfecf731ca40f469fad52b75f7e805, type: 2}
+  - {fileID: 11400000, guid: 74bc849fb16887a4da657474fd904469, type: 2}
+  - {fileID: 11400000, guid: 172a60347e5697544b344a0c350a001b, type: 2}
+  resultItem: {fileID: 11400000, guid: 1b87216406a2b6245ac813a2a117b0a8, type: 2}
+  resultAmount: 2
+  cookDuration: 5

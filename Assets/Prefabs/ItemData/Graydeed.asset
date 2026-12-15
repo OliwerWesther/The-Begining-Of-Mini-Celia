@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb966aa9b6859004f9ad744e6c998f92, type: 3}
   m_Name: Graydeed
   m_EditorClassIdentifier: 
-  id: Graydeed
+  id: Mushroom
+  displayName: Graydeed
   description: A black mushroom with a tiny bit of sweet tasting poison.
   icon: {fileID: 21300000, guid: 48fec47bb3e323d4986d8a8436ced571, type: 3}
   value: 2

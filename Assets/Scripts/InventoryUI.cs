@@ -27,7 +27,7 @@ public class InventoryUI : MonoBehaviour
 
         inventoryUI.Add(inventoryId, itemUI.gameObject);
 
-        itemUI.Initialize(inventoryId, item, Inventory.Instance.DropItem);
+        itemUI.Initialize(inventoryId, item, Inventory.Instance.OnInventorySlotClicked);
     }
 
     public void RemoveUIItem(string inventoryId)
