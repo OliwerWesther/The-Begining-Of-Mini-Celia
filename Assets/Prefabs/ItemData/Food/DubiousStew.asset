@@ -15,5 +15,5 @@ MonoBehaviour:
   id: Stew
   displayName: DubiousStew
   description: A awful soup.
-  icon: {fileID: 0}
+  icon: {fileID: -7859817212277095085, guid: 6f364d13914407e46a46f2ec28ffb285, type: 3}
   value: 1

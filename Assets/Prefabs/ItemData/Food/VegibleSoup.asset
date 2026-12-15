@@ -15,5 +15,5 @@ MonoBehaviour:
   id: Soup
   displayName: VegibleSoup
   description: A sweed salad soup.
-  icon: {fileID: 0}
+  icon: {fileID: -8738914317279857619, guid: ab363bcdbc874eb4ea3fa2e000f98836, type: 3}
   value: 7

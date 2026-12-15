@@ -15,5 +15,5 @@ MonoBehaviour:
   id: Soup
   displayName: ChantielleSoup
   description: A delicius ChantielleSoup, made by two Chantielle mushrooms.
-  icon: {fileID: 0}
+  icon: {fileID: -1253563516798788590, guid: 6bd4487cee6971846a25b8c4790ac27e, type: 3}
   value: 7
