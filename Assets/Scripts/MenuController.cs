@@ -19,6 +19,9 @@ public class MenuController : MonoBehaviour
     public GameObject MenuCanvas;
     [Tooltip("The button to save the game.")]
     public GameObject saveButton;
+    [Tooltip("The button to open the settings menu.")]
+    public GameObject settingsButton;
+    public GameObject SettingsPanel;
 
     [Header("Menu")]
     [Tooltip("1 if true, -1 if false.")]
@@ -44,10 +47,12 @@ public class MenuController : MonoBehaviour
                 exitButton.SetActive(true);
                 saveButton.SetActive(true);
                 loadButton.SetActive(true);
+                settingsButton.SetActive(true);
 
                 //false
                 backButton.SetActive(false);
                 createWorldButton.SetActive(false);
+                SettingsPanel.SetActive(false);
 
 
             }
@@ -70,11 +75,25 @@ public class MenuController : MonoBehaviour
         //false
         startButton.SetActive(false);
         exitButton.SetActive(false);
+        settingsButton.SetActive(false);
+        SettingsPanel.SetActive(false);
     }
 
     public void StartGameClick()
     {
         MenuCanvas.SetActive(false);
+    }
+    public void SettingsClick()
+    {
+        //true
+        SettingsPanel.SetActive(true);
+
+        //false
+        exitButton.SetActive(false);
+        saveButton.SetActive(false);
+        loadButton.SetActive(false);
+        settingsButton.SetActive(false);
+
     }
 
     public void OnBackClick()
@@ -82,11 +101,14 @@ public class MenuController : MonoBehaviour
         //true
         startButton.SetActive(true);
         exitButton.SetActive(true);
+        settingsButton.SetActive(true);
 
         //false
         backButton.SetActive(false);
         createWorldButton.SetActive(false);
         loadButton.SetActive(false);
+        SettingsPanel.SetActive(false);
+
     }
 
     public void OnExitClick()
