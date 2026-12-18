@@ -14,10 +14,10 @@ public class QuestBoard : Interface
         {
             questboardUi.SetActive(true);//set the questboardUI to active.
             if (debug)print("Questboard UI is active."); // print if the Questboard UI is active.
-            timeHeld = timeToHold; //pause the time when it hit the timeToHold.
+            timeHeld = 0; //pause the time when it hit the timeToHold.
         }
         //if you are not inside the range turn the ui off and start to lower the time.
-        else if (!inRange || timeHeld <= timeToHold)
+        else if (!inRange)
         {
             taskDone = false;
             questboardUi.SetActive(false);//set the questboardUI to inactive.

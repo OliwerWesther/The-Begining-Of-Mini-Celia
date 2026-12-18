@@ -54,18 +54,18 @@ public class Interface : MonoBehaviour
         if (inRange) { uIObject.SetActive(true); if (debug) { print("Interface: In range"); } } //set uI component to Active. 
         else { uIObject.SetActive(false); if (debug) { print("Interface: Outside range"); } } // set uI component to Inactive.
 
-        if (inRange && Input.GetKey(Interact) || taskDone)
+        if (inRange && Input.GetKey(Interact))
         {
             timeHeld += Time.deltaTime;
             if (timeHeld >= timeToHold) { timeHeld = timeToHold; taskDone = true; }; //lock the time at timeToHold.
             wobblePower = Mathf.Lerp(0, timeToHold, timeHeld / timeToHold); //lock the WobblePower at timeToHold.
             if (debug) { print("wobblePower: " + wobblePower); }
         }
-        else
+        else if(!inRange)
         {
             wobblePower -= Time.deltaTime; //remove the wobblePower as time goes without holding down the Interact button.
             if(wobblePower <= 0) { wobblePower = 0; }; //lock the wobblePower to a minimum of 0.
-            timeHeld -= Time.deltaTime; //remove some time timeHeld when outside of range.
+            if(timeHeld > 0) timeHeld -= Time.deltaTime; //remove some time timeHeld when outside of range.
             if(timeHeld <= 0) { timeHeld = 0f; } //lock the time to minimum of 0.
         }
     }
