@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb966aa9b6859004f9ad744e6c998f92, type: 3}
+  m_Name: Carrot
+  m_EditorClassIdentifier: 
+  id: 
+  displayName: Carrot
+  description: A sweet orange vegetable
+  icon: {fileID: 2462712724172917297, guid: 2437c2edfbe928444b6fddb60f8105c0, type: 3}
+  value: 1
